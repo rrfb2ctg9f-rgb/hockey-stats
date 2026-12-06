@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111b">
+<title>Hockey Stats</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--card:#121d2b;--line:#263548;--muted:#91a2b8;--accent:#36c6a0;--text:#f3f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.brand{font-size:27px;font-weight:850;letter-spacing:-1px;margin-top:4px}.season{font-size:12px;color:var(--muted);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.stat span{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.7px}.stat b{display:block;font-size:27px;margin-top:5px}
+nav{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:22px 0 16px;overflow:auto}nav button{white-space:nowrap;background:none;border:0;color:var(--muted);padding:11px 2px;font-weight:700;border-bottom:2px solid transparent}nav button.active{color:var(--text);border-color:var(--accent)}
+.panel{margin-bottom:13px}.panel h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0d1724;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;font:inherit;min-width:0}.field textarea{resize:vertical}.wide{grid-column:1/-1}
+button.primary{background:var(--accent);color:#062219;border:0;border-radius:10px;padding:12px 16px;font-weight:800;width:100%;margin-top:14px}
+button.small{background:#192638;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.muted{color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.summary b{display:block;font-size:20px;margin-top:4px}.summary span{font-size:11px;color:var(--muted)}
+.game{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px}.gamehead{display:flex;justify-content:space-between;gap:8px}.game strong{font-size:15px}.game small{color:var(--muted)}.gamegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;margin-top:12px}.gamegrid b{display:block}.gamegrid span{font-size:10px;color:var(--muted)}
+.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:25px}.brand{font-size:24px}.grid{gap:9px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">PERSONAL PLAYER DASHBOARD</div><div class="brand">🏒 HOCKEY STATS</div></div><div class="season">SEASON<br><b>2026 / 27</b></div></header>
+<section class="stats">
+<div class="stat"><span>МАТЧИ</span><b id="gamesN">0</b></div><div class="stat"><span>ГОЛЫ</span><b id="goalsN">0</b></div><div class="stat"><span>ПЕРЕДАЧИ</span><b id="assistsN">0</b></div><div class="stat"><span>ОЧКИ</span><b id="pointsN">0</b></div>
+</section>
+<nav><button class="active" data-tab="add">＋ Матч</button><button data-tab="history">История</button><button data-tab="analytics">Аналитика</button></nav>
+<section id="add">
+<div class="panel"><h2>Добавить матч</h2><div class="grid">
+<div class="field"><label>Дата</label><input id="date" type="date"></div><div class="field"><label>Соперник</label><input id="opponent" placeholder="Команда"></div>
+<div class="field"><label>Результат</label><select id="result"><option value="Победа">Победа</option><option value="Поражение">Поражение</option><option value="ОТ / буллиты">ОТ / буллиты</option><option value="Ничья">Ничья</option></select></div><div class="field"><label>Счёт</label><input id="score" placeholder="4:2"></div>
+<div class="field"><label>Голы</label><input id="goals" type="number" min="0" value="0"></div><div class="field"><label>Передачи</label><input id="assists" type="number" min="0" value="0"></div>
+<div class="field"><label>Броски</label><input id="shots" type="number" min="0" value="0"></div><div class="field"><label>Плюс / минус</label><input id="pm" type="number" value="0"></div>
+<div class="field"><label>Штрафные минуты</label><input id="pim" type="number" min="0" value="0"></div><div class="field"><label>Время на льду (мин)</label><input id="toi" type="number" min="0" value="0"></div>
+<div class="field"><label>Смены</label><input id="shifts" type="number" min="0" value="0"></div><div class="field"><label>Блокированные броски</label><input id="blocks" type="number" min="0" value="0"></div>
+<div class="field wide"><label>Заметки</label><textarea id="notes" rows="2" placeholder="Что получилось? Над чем поработать?"></textarea></div>
+</div><button class="primary" id="save">СОХРАНИТЬ МАТЧ</button><p id="message" class="muted" aria-live="polite"></p></div>
+</section>
+<section id="history" class="hidden"><div class="panel"><h2>История матчей</h2><div id="list" class="empty">Пока матчей нет. Добавь первый матч.</div><button class="small" id="csv">Экспортировать CSV</button></div></section>
+<section id="analytics" class="hidden"><div class="panel"><h2>Аналитика сезона</h2><div class="summary"><div><span>Очков за матч</span><b id="ppm">0.00</b></div><div><span>Голов за матч</span><b id="gpm">0.00</b></div><div><span>Штрафные минуты</span><b id="pimTotal">0</b></div><div><span>Всего бросков</span><b id="shotsTotal">0</b></div><div><span>Общий +/-</span><b id="pmTotal">0</b></div><div><span>Время на льду</span><b id="toiTotal">0 мин</b></div></div></div><div class="panel"><h2>Личный рекорд</h2><div id="best">0 очков за матч</div></div></section>
+<p class="muted" style="font-size:11px;text-align:center">Hockey Stats · Данные сохраняются в браузере на этом устройстве</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='hockey-stats-v1';let data=[];try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+$('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const fields=['goals','assists','shots','pim','toi','shifts','blocks'];
+const sum=k=>data.reduce((s,x)=>s+(+x[k]||0),0);
+function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch(e){$('message').textContent='Не удалось сохранить данные. Проверь свободное место в браузере.'}}
+function render(){
+let n=data.length,g=sum('goals'),a=sum('assists'),pts=g+a,pm=data.reduce((s,x)=>s+(+x.pm||0),0);
+$('gamesN').textContent=n;$('goalsN').textContent=g;$('assistsN').textContent=a;$('pointsN').textContent=pts;
+$('ppm').textContent=n?(pts/n).toFixed(2):'0.00';$('gpm').textContent=n?(g/n).toFixed(2):'0.00';$('pimTotal').textContent=sum('pim');$('shotsTotal').textContent=sum('shots');$('pmTotal').textContent=pm>0?'+'+pm:pm;$('toiTotal').textContent=sum('toi')+' мин';
+$('best').textContent=(n?Math.max(...data.map(x=>x.goals+x.assists)):0)+' очков за матч';
+$('list').innerHTML=n?[...data].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<article class="game"><div class="gamehead"><div><strong>${esc(x.opponent||'Соперник')}</strong><br><small>${esc(x.date)} · ${esc(x.result)} · ${esc(x.score||'без счёта')}</small></div><b>${x.goals+x.assists} очк.</b></div><div class="gamegrid"><div><b>${x.goals}</b><span>ГОЛЫ</span></div><div><b>${x.assists}</b><span>ПЕРЕДАЧИ</span></div><div><b>${x.shots}</b><span>БРОСКИ</span></div><div><b>${x.pm>0?'+'+x.pm:x.pm}</b><span>+/-</span></div></div>${x.notes?`<p class="muted" style="font-size:12px">${esc(x.notes)}</p>`:''}<button class="small" data-del="${x.id}">Удалить</button></article>`).join(''):'<div class="empty">Пока матчей нет. Добавь первый матч.</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['add','history','analytics'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
+$('save').onclick=()=>{if(!$('date').value){$('message').textContent='Укажи дату матча.';return}let x={id:Date.now(),date:$('date').value,opponent:$('opponent').value.trim(),result:$('result').value,score:$('score').value.trim(),pm:+$('pm').value||0,notes:$('notes').value.trim()};fields.forEach(k=>x[k]=Math.max(0,+$(k).value||0));data.push(x);persist();render();$('message').textContent='Матч сохранён!';['opponent','score','notes'].forEach(k=>$(k).value='');[...fields,'pm'].forEach(k=>$(k).value=0)};
+$('list').onclick=e=>{let b=e.target.closest('[data-del]');if(b&&confirm('Удалить этот матч?')){data=data.filter(x=>String(x.id)!==b.dataset.del);persist();render()}};
+$('csv').onclick=()=>{let cols=['date','opponent','result','score','goals','assists','shots','pm','pim','toi','shifts','blocks','notes'];let csv=[cols.join(';'),...data.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\r\n');let a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='hockey-stats.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+render();
+})();
+</script></body></html>
